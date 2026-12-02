@@ -1,3 +1,10 @@
+## 2026-12-02 (Asia/Seoul) · 클라우드 대화용 프로젝트 스킬 추가
+
+- 요청·결정: Antigravity 클라우드 대화(원격 에이전트)에서도 `caveman-ko`·`interview-me` 스킬이 자동 로드되도록 4개 개발 원본 저장소에 `.agents/skills/` 2종을 추가한다.
+- 변경: 최신 `main`(`a24b9fe`)에서 `antigravity/add-cloud-skills-20261202` 브랜치를 만들고 `.agents/skills/caveman-ko/SKILL.md`, `.agents/skills/interview-me/SKILL.md` 추가 및 이 문서 갱신. `sites/moho/`·`sites/portfolio/` 코드, 빌드 설정, 배포 워크플로는 변경하지 않았다.
+- 검증·한계: 두 스킬의 YAML frontmatter·UTF-8·`.gitignore` 및 개인 경로/민감 정보 미포함을 확인했다. 클라우드 세션에서의 실제 인식과 사이트 배포는 PR 병합 후 확인한다.
+- 다음 작업: 사용자 확인 후 PR을 `main`에 병합하고, 새 클라우드 세션에서 두 스킬이 자동 로드되는지 확인한다.
+
 ## 2026-11-06 · 교차검증 완료와 Node 실행 경로 고정
 
 아사달의 Claude 검사·문서 커밋을 Codex가 원격에서 재검토해 PR #5로 보관했다. MoHo는 새 Claude 세션에서 기본 Node 22 우선 선택을 발견했고 캐시 Node 24(v24.22.2)를 명시한 전체 빌드가 통과했다. 일반 명령에도 같은 선택을 적용하는 with-node24 진입점을 추가했다. 환경 저장과 실제 확인·Codex 재게시 범위를 구분하며 원본·화면·모델은 유지한다.
